@@ -1,0 +1,11 @@
+{
+  "name": "outils-force-kr-kinetics-1.8",
+  "install": "npm install --omit=dev || true",
+  "terminals": [
+    {
+      "name": "test",
+      "command": "npm test",
+      "description": "Run force-core node tests"
+    }
+  ]
+}
