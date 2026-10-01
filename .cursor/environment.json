@@ -1,11 +1,22 @@
 {
   "name": "outils-force-kr-kinetics-1.8",
-  "install": "npm install --omit=dev || true",
+  "install": "npm install",
   "terminals": [
+    {
+      "name": "web",
+      "command": "python3 -m http.server 8000 --bind 0.0.0.0",
+      "description": "Serve the static KR Force tools site on http://localhost:8000"
+    },
     {
       "name": "test",
       "command": "npm test",
       "description": "Run force-core node tests"
+    }
+  ],
+  "ports": [
+    {
+      "name": "web",
+      "port": 8000
     }
   ]
 }
