@@ -35,25 +35,25 @@
   const STORAGE_KEY = 'kr-force-tools-v1';
   const DEFAULTS = {
     equipment: 'barbell',
-    targetWeight: '315',
+    targetWeight: '',
     topReps: '5',
     warmupBar: '45',
     warmupIncrement: '5',
-    charge: '315',
+    charge: '',
     reps: '5',
     rpe: '8',
-    targetRm: '400',
+    targetRm: '',
     targetReps: '3',
     targetRpe: '8',
     targetIncrement: '5',
     plateMode: 'lb',
     plateBar: '45',
-    plateTotal: '225',
+    plateTotal: '',
     scoreUnit: 'kg',
     scoreSex: 'm',
     scoreEquipment: 'classic',
-    scoreBwKg: 100,
-    scoreTotalKg: 500
+    scoreBwKg: null,
+    scoreTotalKg: null
   };
 
   let equipment = DEFAULTS.equipment;
@@ -127,6 +127,8 @@
   }
 
   function saveState() {
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = null;
     try {
       const payload = {
         equipment,
@@ -171,8 +173,8 @@
       .forEach(id => {
         if (saved[id] != null && $(id)) $(id).value = String(saved[id]);
       });
-    if (Number.isFinite(saved.scoreBwKg)) scoreCanonical.bwKg = saved.scoreBwKg;
-    if (Number.isFinite(saved.scoreTotalKg)) scoreCanonical.totalKg = saved.scoreTotalKg;
+    if (saved.scoreBwKg === null || Number.isFinite(saved.scoreBwKg)) scoreCanonical.bwKg = saved.scoreBwKg;
+    if (saved.scoreTotalKg === null || Number.isFinite(saved.scoreTotalKg)) scoreCanonical.totalKg = saved.scoreTotalKg;
     scoreCanonical.unit = $('scoreUnit').value;
   }
 
@@ -190,6 +192,11 @@
     });
     $('warmupBody').innerHTML = '';
     lastWarmupCopy = '';
+    if ($('targetWeight').value.trim() === '') {
+      setMessage($('warmupMessage'), '', '');
+      setInvalid($('targetWeight'), 'warmupMessage', false);
+      return;
+    }
     if (plan.error) {
       setMessage($('warmupMessage'), plan.error, 'error');
       setInvalid($('targetWeight'), 'warmupMessage', true);
@@ -218,6 +225,7 @@
 
   function renderRm() {
     const out = estimate1RM($('charge').value,$('reps').value,$('rpe').value);
+    $('useEstimatedRm').disabled = !out;
     if (!out) {
       lastEstimatedRm = null;
       lastRmCopy = '';
@@ -316,6 +324,12 @@
     $('plateBody').innerHTML = '';
     $('plateVisual').innerHTML = '';
     lastPlatesCopy = '';
+    if ($('plateTotal').value.trim() === '') {
+      $('plateResult').innerHTML = '<span class="result-primary">--</span>';
+      setMessage($('plateMessage'), '', '');
+      setInvalid($('plateTotal'), 'plateMessage', false);
+      return;
+    }
     if (out.error) {
       $('plateResult').innerHTML = '<span class="result-primary">--</span>';
       setMessage($('plateMessage'), out.error, 'error');
@@ -352,15 +366,18 @@
   function syncCanonicalFromInputs() {
     const unit = $('scoreUnit').value;
     const bw = finiteNumber($('scoreBw').value, 1, 1000), total = finiteNumber($('scoreTotal').value, 1, 10000);
-    if (bw !== null) scoreCanonical.bwKg = unit === 'lb' ? bw * LB_TO_KG : bw;
-    if (total !== null) scoreCanonical.totalKg = unit === 'lb' ? total * LB_TO_KG : total;
+    scoreCanonical.bwKg = bw === null ? null : (unit === 'lb' ? bw * LB_TO_KG : bw);
+    scoreCanonical.totalKg = total === null ? null : (unit === 'lb' ? total * LB_TO_KG : total);
     scoreCanonical.unit = unit;
   }
 
   function renderScoreInputsFromCanonical() {
     const unit = $('scoreUnit').value;
-    $('scoreBw').value = (unit === 'lb' ? scoreCanonical.bwKg / LB_TO_KG : scoreCanonical.bwKg).toFixed(2).replace(/\.00$/, '');
-    $('scoreTotal').value = (unit === 'lb' ? scoreCanonical.totalKg / LB_TO_KG : scoreCanonical.totalKg).toFixed(2).replace(/\.00$/, '');
+    const formatScoreInput = kg => Number.isFinite(kg)
+      ? (unit === 'lb' ? kg / LB_TO_KG : kg).toFixed(2).replace(/\.00$/, '')
+      : '';
+    $('scoreBw').value = formatScoreInput(scoreCanonical.bwKg);
+    $('scoreTotal').value = formatScoreInput(scoreCanonical.totalKg);
     scoreCanonical.unit = unit;
     updateScoreUnitLabels();
   }
@@ -371,7 +388,8 @@
     if (!out) {
       $('dotsScore').textContent = $('wilksScore').textContent = $('ipfGlScore').textContent = '--';
       lastScoresCopy = '';
-      setMessage($('scoreMessage'), 'Entrées invalides.', 'error');
+      const empty = $('scoreBw').value.trim() === '' || $('scoreTotal').value.trim() === '';
+      setMessage($('scoreMessage'), empty ? '' : 'Entrées invalides.', empty ? '' : 'error');
       return;
     }
     $('dotsScore').textContent = out.dots.toFixed(2);
@@ -446,6 +464,7 @@
       $('targetReps').value = DEFAULTS.targetReps;
       $('targetRpe').value = DEFAULTS.targetRpe;
       $('targetIncrement').value = DEFAULTS.targetIncrement;
+      $('afterSet').open = false;
       renderTarget();
     } else if (key === 'plates') {
       $('plateMode').value = DEFAULTS.plateMode;
@@ -461,12 +480,12 @@
       renderScoreInputsFromCanonical();
       renderScores();
     }
-    if (!skipSave) scheduleSave();
+    if (!skipSave) saveState();
   }
 
   function resetAll() {
     ['warmup','rm','target','plates','scores'].forEach(key => resetTool(key, { skipSave: true }));
-    scheduleSave();
+    saveState();
   }
 
   function init() {
