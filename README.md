@@ -47,6 +47,8 @@ Détails aussi disponibles dans le panneau « Méthodologie » du site.
 node test_app.js
 ```
 
+Les tests navigateur CI vérifient les cinq réinitialisations et la réinitialisation globale, y compris après rechargement. Les champs numériques sont initialement vides; les réglages habituels restent proposés. Les calculs du cœur canonique demeurent inchangés.
+
 ## Déploiement
 
 **Une seule méthode :** GitHub Pages depuis la branche `main`, dossier `/ (root)`.
