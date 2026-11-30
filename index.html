@@ -61,7 +61,7 @@
               <div class="segmented" id="warmupEquipment"><button type="button" data-equip="barbell" aria-pressed="true">Barre</button><button type="button" data-equip="dumbbells" aria-pressed="false">Haltères</button><button type="button" data-equip="machine" aria-pressed="false">Machine</button></div>
             </fieldset>
           </div>
-          <div class="field"><label for="targetWeight">Charge cible (lb)</label><input id="targetWeight" type="number" value="315" min="1" max="5000" step="1"></div>
+          <div class="field"><label for="targetWeight">Charge cible (lb)</label><input id="targetWeight" type="number" value="" min="1" max="5000" step="1"></div>
           <div class="field"><label for="topReps">Répétitions du top set</label><select id="topReps"></select></div>
           <div class="field" id="warmupBarWrap"><label for="warmupBar">Poids de la barre (lb)</label><select id="warmupBar"><option value="10">10 lb</option><option value="15">15 lb</option><option value="20">20 lb</option><option value="33">33 lb</option><option value="35">35 lb</option><option value="45" selected>45 lb</option></select></div>
           <div class="field"><label for="warmupIncrement">Plus petit incrément</label><select id="warmupIncrement"><option value="2.5">2,5 lb</option><option value="5" selected>5 lb</option><option value="10">10 lb</option></select></div>
@@ -78,7 +78,7 @@
       <section class="card" id="one-rm">
         <div class="card-head"><div><h2>1RM estimé</h2><p>Estimer une répétition maximale à partir d’une série et du RPE.</p></div><span class="index">02</span></div>
         <div class="fields">
-          <div class="field"><label for="charge">Charge (lb)</label><input id="charge" type="number" value="315" min="1" max="5000"></div>
+          <div class="field"><label for="charge">Charge (lb)</label><input id="charge" type="number" value="" min="1" max="5000"></div>
           <div class="field"><label for="reps">Répétitions</label><select id="reps"></select></div>
           <div class="field"><label for="rpe">RPE</label><select id="rpe"></select></div>
         </div>
@@ -98,7 +98,7 @@
       <section class="card" id="target-load">
         <div class="card-head"><div><h2>Charge cible</h2><p>Convertir un 1RM de référence en charge adaptée aux répétitions et au RPE visés.</p></div><span class="index">03</span></div>
         <div class="fields">
-          <div class="field"><label for="targetRm">1RM de référence (lb)</label><input id="targetRm" type="number" value="400" min="1" max="5000"></div>
+          <div class="field"><label for="targetRm">1RM de référence (lb)</label><input id="targetRm" type="number" value="" min="1" max="5000"></div>
           <div class="field"><label for="targetReps">Répétitions visées</label><select id="targetReps"></select></div>
           <div class="field"><label for="targetRpe">RPE visé</label><select id="targetRpe"></select></div>
           <div class="field"><label for="targetIncrement">Incrément disponible</label><select id="targetIncrement"><option value="0.5">0,5 lb</option><option value="2.5">2,5 lb</option><option value="5" selected>5 lb</option><option value="10">10 lb</option></select></div>
@@ -131,7 +131,7 @@
         <div class="fields">
           <div class="field"><label for="plateMode">Configuration</label><select id="plateMode"><option value="lb">Gym — lb</option><option value="kgGym">Gym — kg</option><option value="iwf">Compétition IWF</option></select></div>
           <div class="field"><label for="plateBar">Barre</label><select id="plateBar"></select></div>
-          <div class="field"><label for="plateTotal">Charge totale</label><input id="plateTotal" type="number" value="225" min="1" max="5000"></div>
+          <div class="field"><label for="plateTotal">Charge totale</label><input id="plateTotal" type="number" value="" min="1" max="5000"></div>
         </div>
         <p class="hint" id="plateHint"></p>
         <p class="plate-side-note">Disques indiqués par côté.</p>
@@ -150,8 +150,8 @@
           <div class="field"><label for="scoreUnit">Unité</label><select id="scoreUnit"><option value="kg">Kilogrammes</option><option value="lb">Livres</option></select></div>
           <div class="field"><label for="scoreSex">Sexe</label><select id="scoreSex"><option value="m">Homme</option><option value="f">Femme</option></select></div>
           <div class="field"><label for="scoreEquipment">Catégorie IPF</label><select id="scoreEquipment"><option value="classic">Classique</option><option value="equipped">Équipé</option></select></div>
-          <div class="field"><label for="scoreBw" id="scoreBwLabel">Poids corporel (kg)</label><input id="scoreBw" type="number" value="100" min="1" max="1000" step="0.1"></div>
-          <div class="field"><label for="scoreTotal" id="scoreTotalLabel">Total SBD (kg)</label><input id="scoreTotal" type="number" value="500" min="1" max="10000" step="0.5"></div>
+          <div class="field"><label for="scoreBw" id="scoreBwLabel">Poids corporel (kg)</label><input id="scoreBw" type="number" value="" min="1" max="1000" step="0.1"></div>
+          <div class="field"><label for="scoreTotal" id="scoreTotalLabel">Total SBD (kg)</label><input id="scoreTotal" type="number" value="" min="1" max="10000" step="0.5"></div>
         </div>
         <div class="score-grid">
           <div class="score"><span class="score-label">DOTS</span><span class="score-value" id="dotsScore">--</span></div>
@@ -193,11 +193,11 @@
     </details>
     <footer>
       <strong>KR Kinetics</strong> · Force, conditionnement & nutrition · Kevin Racine
-      <div class="build-meta" id="buildMeta">Build 1.10.0</div>
+      <div class="build-meta" id="buildMeta">Build 1.10.1</div>
     </footer>
   </main>
   <script src="force-core.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=1.10.1"></script>
   <script>
     fetch('build.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
